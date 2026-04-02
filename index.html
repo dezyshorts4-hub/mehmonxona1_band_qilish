@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayVista - Luxury Stays</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a1f3d 0%, #1a3a6e 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 31, 61, 0.95);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffd700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .signin-btn {
+      padding: 10px 28px;
+      background: transparent;
+      color: #ffd700;
+      border: 2px solid #ffd700;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.4s ease;
+    }
+
+    .signin-btn:hover {
+      background: #ffd700;
+      color: #0a1f3d;
+      transform: scale(1.05);
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55));
+      z-index: 1;
+    }
+
+    .background-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 4.2rem;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-content p {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+    }
+
+    .search-bar {
+      background: rgba(216, 216, 216, 0.95);
+      color: #333;
+      border-radius: 60px;
+      padding: 18px 25px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      max-width: 990px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .search-field {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      border-right: 1px solid #ddd;
+    }
+
+    .search-field:last-child {
+      border-right: none;
+    }
+
+    .search-btn {
+      padding: 16px 48px;
+      background: #ffd900;
+      color: #031022;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .search-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+    }
+
+    .destinations {
+      padding: 120px 60px 80px;
+      background: #cecece;
+      color: #222;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 70px;
+      color: #0a1f3d;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      transition: all 0.5s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .card-image {
+      height: 340px;
+      position: relative;
+      border: 8px solid #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.08) rotate(6deg);
+    }
+
+    .extra-images {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .card:hover .extra-images {
+      display: grid;
+      opacity: 1;
+    }
+
+    .extra-images img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-info {
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .card-info h3 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    .flag {
+      font-size: 1.9rem;
+      margin-right: 10px;
+    }
+
+    .discount {
+      color: #d32f2f;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      background: #0a1f3d;
+      color: #aaa;
+      font-size: 0.95rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 31, 61, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: linear-gradient(145deg, #0f2a4f, #1e4a7a);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      animation: modalPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.6) translateY(60px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      padding: 30px 35px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-header h2 {
+      font-size: 2.1rem;
+      color: #ffd700;
+      margin-bottom: 8px;
+    }
+
+    .modal-header p {
+      color: #a0c4ff;
+      font-size: 1.05rem;
+    }
+
+    .modal-body {
+      padding: 35px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #a0c4ff;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 16px 20px 16px 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: 16px;
+      color: #fff;
+      font-size: 1.05rem;
+      transition: all 0.4s ease;
+    }
+
+    .modal-input:focus {
+      outline: none;
+      border-color: #ffd700;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ffd700;
+      font-size: 1.4rem;
+      transition: all 0.3s;
+    }
+
+    .modal-input:focus+.input-icon {
+      color: #fff;
+    }
+
+    .modal-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(90deg, #ffd700, #ffed4e);
+      color: #000000;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(255, 215, 0, 0.5);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: none;
+      border: none;
+      color: #ffd700;
+      font-size: 28px;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 215, 0, 0.2);
+      transform: rotate(90deg);
+    }
+
+    /* ==================== SAMALYOT ANIMATSIYASI ==================== */
+    .airplane {
+      position: fixed;
+      bottom: 80px;
+      left: -180px;
+      width: 430px;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .airplane.show {
+      opacity: 1;
+      animation: flyToTopRight 8s ease-in-out forwards;
+      /* 4.8s → 8s */
+    }
+
+    @keyframes flyToTopRight {
+      0% {
+        bottom: 80px;
+        left: -180px;
+        transform: rotate(-30deg) scale(0.6);
+      }
+
+      25% {
+        transform: rotate(-10deg) scale(1);
+      }
+
+      60% {
+        transform: rotate(15deg);
+      }
+
+      100% {
+        bottom: 88vh;
+        left: 88vw;
+        transform: rotate(40deg) scale(0.55);
+        opacity: 0;
+      }
+    }
+
+    /* ==================== 3D LOADING SCREEN ==================== */
+    #loader {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0), transparent 20%),
+        radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0), transparent 18%),
+        radial-gradient(circle at center, #1c303d 0%, #000000 55%, #000000 100%);
+      z-index: 999999;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #loader::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.06) 50%, transparent 65%);
+      transform: rotate(12deg);
+      animation: loaderGlow 2s linear forwards;
+    }
+
+    .plane-wrapper {
+      position: absolute;
+      bottom: -170px;
+      left: -230px;
+      filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
+      animation: planeFly 4.3s ease-in-out forwards;
+      /* 2s → 4s */
+      transform-style: preserve-3d;
+    }
+
+    .plane-3d {
+      width: 250px;
+      display: block;
+      transform: rotate(-25deg) scale(0.45);
+      animation: planeTilt 4s ease-in-out forwards;
+      /* 2s → 4s */
+    }
+
+    .smoke {
+      animation: smokeMove 4s ease-out forwards;
+      /* 5s → 4s (moslash uchun) */
+      position: absolute;
+      left: 20px;
+      bottom: 18px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(53, 56, 9, 0.55), rgbargba(122, 121, 42, 0.15), transparent 70%);
+      filter: blur(18px);
+      opacity: 0;
+      animation: smokeMove 5s ease-out forwards;
+      transform-origin: center;
+    }
+
+    .loader-text {
+      position: absolute;
+      bottom: 64px;
+      color: rgba(255, 255, 255, 0.82);
+      letter-spacing: 3px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      animation: textPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes planeFly {
+      0% {
+        bottom: -170px;
+        left: -230px;
+      }
+
+      25% {
+        transform: translate(0, 0) scale(0.85);
+      }
+
+      55% {
+        transform: translate(0, 0) scale(1.08);
+      }
+
+      100% {
+        bottom: 110vh;
+        left: 112vw;
+      }
+    }
+
+    @keyframes planeTilt {
+      0% {
+        transform: rotate(-30deg) scale(0.45);
+      }
+
+      25% {
+        transform: rotate(-12deg) scale(0.85);
+      }
+
+      55% {
+        transform: rotate(18deg) scale(1.1);
+      }
+
+      100% {
+        transform: rotate(44deg) scale(0.58);
+      }
+    }
+
+    @keyframes smokeMove {
+      0% {
+        opacity: 0;
+        transform: scale(0.25) translate(0, 0);
+      }
+
+      15% {
+        opacity: 0.7;
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(2.2) translate(-60px, 58px);
+      }
+    }
+
+    @keyframes loaderGlow {
+      0% {
+        opacity: 0;
+        transform: translateX(-12%) rotate(12deg);
+      }
+
+      30% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(12%) rotate(12deg);
+      }
+    }
+
+    @keyframes textPulse {
+
+      0%,
+      100% {
+        opacity: 0.65;
+        transform: translateY(0);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+    }
+
+    .loader-hide {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 16px 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      .search-bar {
+        flex-direction: column;
+        border-radius: 24px;
+        padding: 16px;
+      }
+
+      .search-field {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .search-btn {
+        width: 100%;
+      }
+
+      .destinations {
+        padding: 90px 20px 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 3D LOADER -->
+  <div id="loader">
+    <div class="plane-wrapper">
+      <img src="plane.webp" class="plane-3d" alt="Airplane">
+      <div class="smoke"></div>
+    </div>
+    <div class="loader-text">Loading...</div>
+  </div>
+
+  <header>
+    <div class="logo">StayVista</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Addres</a>
+      <a href="#">Experiments</a>
+      <a href="#">Contacе</a>
+    </nav>
+    <button class="signin-btn" id="signin-button">Sign In</button>
+  </header>
+
+  <section class="hero">
+    <video autoplay loop muted playsinline class="background-video">
+      <source src="live.vidio.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content">
+      <h1>Discover Your Perfect Escape</h1>
+      <p>Book luxury hotels and unique stays worldwide with StayVista</p>
+
+      <div class="search-bar">
+        <input type="text" id="destination-input" class="search-field" placeholder="Destination (e.g. Dubai, Turkey)"
+          list="destinations">
+        <input type="text" class="search-field" placeholder="Check-in — Check-out" onfocus="(this.type='date')">
+        <input type="text" class="search-field" placeholder="2 Guests">
+        <button class="search-btn" id="search-button">Buy</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="destinations">
+    <h2 class="section-title">Popular destinations</h2>
+
+    <div class="cards-container">
+      <a href="Dubai.html" class="card" data-destination="dubai">
+        <div class="card-image">
+          <img src="1.png" alt="Dubai">
+          <div class="extra-images">
+            <img src="1-1.png" alt="">
+            <img src="1-2.png" alt="">
+            <img src="1-3.png" alt="">
+            <img src="1-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇦🇪</span> Dubai</h3>
+          <p class="discount">Up to 67% OFF</p>
+        </div>
+      </a>
+
+      <a href="Japan.html" class="card" data-destination="japan">
+        <div class="card-image">
+          <img src="2.png" alt="Japan">
+          <div class="extra-images">
+            <img src="2-1.png" alt="">
+            <img src="2-2.png" alt="">
+            <img src="2-3.png" alt="">
+            <img src="2-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇯🇵</span> Japan</h3>
+          <p class="discount">Up to 87% OFF</p>
+        </div>
+      </a>
+
+      <a href="United_States.html" class="card" data-destination="united states">
+        <div class="card-image">
+          <img src="3.png" alt="USA">
+          <div class="extra-images">
+            <img src="3-1.png" alt="">
+            <img src="3-2.png" alt="">
+            <img src="3-3.png" alt="">
+            <img src="3-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇺🇸</span> United States</h3>
+          <p class="discount">Up to 45% OFF</p>
+        </div>
+      </a>
+
+      <a href="South_Korea.html" class="card" data-destination="south korea">
+        <div class="card-image">
+          <img src="4.png" alt="Korea">
+          <div class="extra-images">
+            <img src="4-1.png" alt="">
+            <img src="4-2.png" alt="">
+            <img src="4-3.png" alt="">
+            <img src="4-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇰🇷</span> South Korea</h3>
+          <p class="discount">Up to 55% OFF</p>
+        </div>
+      </a>
+
+      <a href="India.html" class="card" data-destination="india">
+        <div class="card-image">
+          <img src="5.png" alt="India">
+          <div class="extra-images">
+            <img src="5-1.png" alt="">
+            <img src="5-2.png" alt="">
+            <img src="5-3.png" alt="">
+            <img src="5-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇮🇳</span> India</h3>
+          <p class="discount">Up to 10% OFF</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>StayVista • Luxury Hotel Booking</p>
+  </footer>
+
+  <datalist id="destinations">
+    <option value="Dubai">
+    <option value="Japan">
+    <option value="United States">
+    <option value="South Korea">
+    <option value="India">
+    <option value="Germany">
+  </datalist>
+
+  <!-- SIGN IN MODAL -->
+  <div class="modal" id="signin-modal">
+    <div class="modal-content">
+      <button class="close-btn" id="close-modal">×</button>
+
+      <div class="modal-header">
+        <h2>Xush kelibsiz</h2>
+        <p>Royhatdan O'tish uchun quyidagilarni to'ldiring</p>
+      </div>
+
+      <div class="modal-body">
+        <div class="input-group">
+          <label for="name">Ismingiz</label>
+          <div class="input-wrapper">
+            <input type="text" id="name" class="modal-input" placeholder="Name" required>
+            <span class="input-icon">👤</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="phone">Telefon raqamingiz</label>
+          <div class="input-wrapper">
+            <input type="tel" id="phone" class="modal-input" placeholder="+998 XX XXX XX XX" required>
+            <span class="input-icon">📱</span>
+          </div>
+        </div>
+
+        <button class="submit-btn" id="submit-signin">Kirish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMALYOT RASMI -->
+  <img src="plane.webp" alt="Airplane" class="airplane" id="airplane">
+
+  <script>
+    // ==================== LOADER ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      const loader = document.getElementById('loader');
+
+      setTimeout(() => {
+        loader.classList.add('loader-hide');
+
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 600);
+      }, 2000);
+    });
+
+    // ==================== SEARCH FILTER ====================
+    const searchInput = document.getElementById('destination-input');
+    const searchButton = document.getElementById('search-button');
+    const cards = document.querySelectorAll('.card');
+
+    function filterCards() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+
+      cards.forEach(card => {
+        const destination = card.getAttribute('data-destination');
+        if (!searchTerm) {
+          card.style.display = 'block';
+        } else if (destination.includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    searchButton.addEventListener('click', filterCards);
+    searchInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        filterCards();
+      }
+    });
+
+    // ==================== SIGN IN MODAL ====================
+    const signinButton = document.getElementById('signin-button');
+    const modal = document.getElementById('signin-modal');
+    const closeModal = document.getElementById('close-modal');
+    const submitSignin = document.getElementById('submit-signin');
+
+    signinButton.addEventListener('click', () => {
+      modal.classList.add('show');
+      setTimeout(() => {
+        document.getElementById('name').focus();
+      }, 600);
+    });
+
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('show');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('show');
+      }
+    });
+
+    submitSignin.addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (name === '' || phone === '') {
+        alert("Iltimos, ism va telefon raqamni to‘ldiring!");
+        return;
+      }
+
+      submitSignin.textContent = "✅ Kirildi!";
+      submitSignin.style.background = "linear-gradient(90deg, #4ade80, #22c55e)";
+
+      setTimeout(() => {
+        alert(`Xush kelibsiz, ${name}!\nTelefon: ${phone}\n\nStayVista ga muvaffaqiyatli kirdingiz 🎉`);
+        modal.classList.remove('show');
+
+        setTimeout(() => {
+          submitSignin.textContent = "Kirish";
+          submitSignin.style.background = "linear-gradient(90deg, #ffd700, #ffed4e)";
+        }, 800);
+      }, 1200);
+    });
+
+    // ==================== SAMALYOT UCHISH ANIMATSIYASI ====================
+    const airplane = document.getElementById('airplane');
+
+    function flyAirplane() {
+      airplane.classList.remove('show');
+
+      setTimeout(() => {
+        airplane.classList.add('show');
+      }, 100);
+
+      setTimeout(() => {
+        airplane.classList.remove('show');
+      }, 5500);
+    }
+
+    searchButton.addEventListener('click', flyAirplane);
+
+    searchInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        flyAirplane();
+      }
+    });
+  </script>
+
+</body>
+
+</html>

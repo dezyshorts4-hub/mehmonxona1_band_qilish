@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayVista • Dubai</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a1f3d 0%, #1a3a6e 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 31, 61, 0.95);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffd700;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .signin-btn {
+      padding: 10px 28px;
+      background: transparent;
+      color: #ffd700;
+      border: 2px solid #ffd700;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .signin-btn:hover {
+      background: #ffd700;
+      color: #0a1f3d;
+    }
+
+    /* Dubai Hero Section - asosiy sahifaga to'liq mos */
+    .dubai-hero {
+      height: 100vh;
+      padding-top: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dubai-hero-content {
+      max-width: 1200px;
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      padding: 0 60px;
+    }
+
+    .dubai-image {
+      width: 520px;
+      height: 520px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      border: 12px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .dubai-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .dubai-hero-content:hover .dubai-image img {
+      transform: scale(1.08);
+    }
+
+    .dubai-title {
+      font-size: 7rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -4px;
+      color: #ffd700;
+      text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    .dubai-subtitle {
+      font-size: 2.2rem;
+      color: #ddd;
+      margin-top: 20px;
+      font-weight: 400;
+    }
+
+    /* Ma'lumotlar bo'limi */
+    .info-section {
+      padding: 120px 60px;
+      background: #f8f9fa;
+      color: #222;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 60px;
+      color: #0a1f3d;
+    }
+
+    .info-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .info-text {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .info-text h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #0a1f3d;
+    }
+
+    .info-features {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .feature {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+    }
+
+    /* Gallery - 4 ta rasm bir-birining ustida, bosganda suriladi */
+    .gallery-section {
+      padding: 120px 60px 100px;
+      background: #0a1f3d;
+    }
+
+    .gallery-title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 70px;
+      color: #ffd700;
+    }
+
+    .carousel-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+
+    .carousel-wrapper {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 620px;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 30px;
+    }
+
+    .carousel-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+      padding: 40px 50px 30px;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    /* Carousel tugmalari */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 215, 0, 0.9);
+      color: #0a1f3d;
+      border: none;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+    }
+
+    .prev-btn { left: 30px; }
+    .next-btn { right: 30px; }
+
+    /* Time to Book tugmasi */
+    .book-section {
+      padding: 80px 60px;
+      text-align: center;
+      background: linear-gradient(135deg, #0a1f3d, #1a3a6e);
+    }
+
+    .book-btn {
+      display: inline-block;
+      padding: 24px 80px;
+      background: #ffd700;
+      color: #0a1f3d;
+      font-size: 2rem;
+      font-weight: 700;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 20px 50px rgba(255, 215, 0, 0.4);
+      transition: all 0.4s ease;
+    }
+
+    .book-btn:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 30px 70px rgba(255, 215, 0, 0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      background: #0a1f3d;
+      color: #aaa;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header (asosiy sahifaga to'liq bir xil) -->
+  <header>
+    <a href="index.html" class="logo">StayVista</a>
+    <nav>
+      <a href="index.html">Uylar</a>
+      <a href="#">Manziullar</a>
+      <a href="#">tajribalar</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="signin-btn">Sign In</button>
+  </header>
+
+  <!-- Dubai Hero -->
+  <section class="dubai-hero">
+    <div class="dubai-hero-content">
+      <!-- Rasm chap tomonda -->
+      <div class="dubai-image">
+        <img src="dubai.png" alt="Dubai">
+      </div>
+      
+      <!-- Katta yozuv o'ng tomonda -->
+      <div>
+        <h1 class="dubai-title">🇦🇪 Dubai</h1>
+        <p class="dubai-subtitle">Oltin va orzular shahri</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ma'lumotlar bo'limi -->
+  <section class="info-section">
+    <h2 class="section-title">Oltin va orzular shahri</h2>
+    
+    <div class="info-content">
+      <div class="info-text">
+        <h3>Cho'lning markazida eng yuqori hashamatni boshdan kechiring.</h3>
+        <p>Dunyodagi eng baland binodan tortib, xususiy cho'l safarilarigacha, Dubay mislsiz hashamatni taklif etadi. 7 yulduzli mehmonxonalarda qoling, xususiy plyajlardan bahramand bo'ling va jahon darajasidagi xaridlar va ovqatlanishdan zavqlaning.</p>
+        <p>StayVista eng eksklyuziv mulklarni tanlab oldi — ularning har birida shaxsiy basseynlar, Burj Xalifaning panoramali manzaralari va 24/7 konsyerj xizmati mavjud.</p>
+      </div>
+
+      <div class="info-features">
+        <div class="feature">
+          <span class="feature-icon">🏙️</span>
+          <div>
+            <strong>Iconic Skyline Views</strong><br>
+            Burj Khalifa &amp; Palm Jumeirah at your window
+          </div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🏖️</span>
+          <div>
+            <strong>Private Beaches &amp; Yachts</strong><br>
+            Unlimited access to luxury beaches and marinas
+          </div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🌴</span>
+          <div>
+            <strong>Desert Safari &amp; Glamping</strong><br>
+            VIP sunset dinners under the stars
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section - 4 ta rasm bir-birining ustida, bosganda suriladi -->
+  <section class="gallery-section">
+    <h2 class="gallery-title">Dubai in Pictures</h2>
+    
+    <div class="carousel-container">
+      <div class="carousel-wrapper" id="carouselWrapper">
+        <!-- 1-rasm -->
+        <div class="carousel-slide">
+          <img src="dubai-1.png" alt="Dubai 1">
+          <div class="carousel-overlay">Burj Al Arab at Sunset</div>
+        </div>
+        <!-- 2-rasm -->
+        <div class="carousel-slide">
+          <img src="dubai-2.png" alt="Dubai 2">
+          <div class="carousel-overlay">Palm Jumeirah from Above</div>
+        </div>
+        <!-- 3-rasm -->
+        <div class="carousel-slide">
+          <img src="dubai-3.png" alt="Dubai 3">
+          <div class="carousel-overlay">Private Infinity Pool</div>
+        </div>
+        <!-- 4-rasm -->
+        <div class="carousel-slide">
+          <img src="dubai-4.png" alt="Dubai 4">
+          <div class="carousel-overlay">Desert Luxury Camp</div>
+        </div>
+      </div>
+
+      <!-- Tugmalar -->
+      <button class="carousel-btn prev-btn" onclick="prevSlide()">‹</button>
+      <button class="carousel-btn next-btn" onclick="nextSlide()">›</button>
+    </div>
+  </section>
+
+  <!-- Time to Book -->
+  <section class="book-section">
+    <a href="#" class="book-btn">TIME TO BOOK — DUBAI LUXURY STAYS</a>
+    <p style="margin-top: 30px; font-size: 1.3rem; opacity: 0.9;">Limited rooms • Up to 67% OFF • Book now before they’re gone</p>
+  </section>
+
+  <footer>
+    <p>2026 StayVista • Luxury Hotel Booking • Dubai</p>
+  </footer>
+
+  <script>
+    // Carousel surilishi (4 ta rasm)
+    let currentSlide = 0;
+    const wrapper = document.getElementById('carouselWrapper');
+    const totalSlides = 4;
+
+    function updateCarousel() {
+      wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    }
+
+    // Avtomatik surilish (har 5 soniyada)
+    setInterval(() => {
+      nextSlide();
+    }, 5000);
+
+    // Rasm ustiga bosganda ham keyingisiga o'tadi
+    document.querySelectorAll('.carousel-slide').forEach(slide => {
+      slide.addEventListener('click', () => {
+        nextSlide();
+      });
+    });
+  </script>
+</body>
+</html>
